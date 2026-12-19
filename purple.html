@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Triple Ace 首頁樣品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Saira+Extra+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 品牌顏色：要換色改這裡就好 */
+:root{
+  --night:#0b0716; --pale:#efe9ff; --soft:#b9b0d6; --line:#3a2f5e;
+  --chrome:linear-gradient(168deg,#fff 4%,#cdd5ff 24%,#8673e0 43%,#5b48b4 49%,#fff 52%,#a5e4fb 64%,#cda6ff 78%,#ffc9e2 89%,#fff);
+  --film:linear-gradient(100deg,#a5e4fb,#cda6ff 38%,#ffc9e2 68%,#f1f5ff);
+  --display:"Saira Extra Condensed",Impact,"Arial Narrow",sans-serif;
+  --body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{background:var(--night);color:var(--pale);font:400 1rem/1.75 var(--body);overflow-x:hidden;font-synthesis:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #a5e4fb;outline-offset:4px}
+
+/* ---------- 開場 ---------- */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;isolation:isolate}
+.court{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.flood{position:absolute;inset:0;z-index:-1;overflow:hidden;--m:radial-gradient(circle var(--r,4000px) at var(--ix,75%) var(--iy,40%),#000 62%,transparent);-webkit-mask:var(--m);mask:var(--m)}
+.flood::before,.flood::after{content:"";position:absolute;inset:-18%}
+.flood::before{background:radial-gradient(36% 46% at 72% 42%,#7a4dffd9,transparent),radial-gradient(40% 42% at 30% 78%,#2b35c9b3,transparent);animation:drift 15s ease-in-out infinite alternate}
+.flood::after{background:radial-gradient(28% 34% at 88% 82%,#c65bd699,transparent),radial-gradient(24% 26% at 50% 18%,#5fc4ea4d,transparent);animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(-4%,3%)}to{transform:translate(5%,-4%) scale(1.1)}}
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.mark{font:900 1.7rem/1 var(--display);text-decoration:none;transform:skewX(-10deg)}
+.nav ul{display:flex;gap:clamp(14px,2.5vw,36px);list-style:none;padding:0;font-weight:700;font-size:.95rem}
+.nav ul a{text-decoration:none;padding:8px 0;white-space:nowrap}
+.nav ul a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,5svh,56px);z-index:2;pointer-events:none}
+.under>*{pointer-events:auto}
+h1{font:900 min(27vw,39svh)/.8 var(--display);letter-spacing:-.015em}
+h1 .line{display:block;overflow:hidden;padding:.03em .06em .03em 0;width:max-content;transform:skewX(-10deg);transform-origin:0 100%}
+/* 液態金屬字：--sh 由滑鼠控制反光位置 */
+h1 i,h2{background:var(--chrome) 0 var(--sh,40%)/100% 190%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 i{display:inline-block;font-style:normal;padding:.1em .03em .1em 0;margin:-.1em -.03em -.1em 0;transition:transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n)*38ms)}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:20px;transition:opacity .4s .45s,transform .5s .45s}
+.slogan{font:900 clamp(1.8rem,3.2vw,2.8rem)/1 var(--display)}
+.btn{display:inline-block;padding:12px 24px;background:var(--film);color:#150d2b;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.again{font-weight:700;padding:10px 0;border-bottom:3px solid}
+.hero.before h1 i{transform:translateY(125%);transition:none}
+.hero.before .under{opacity:0;transform:translateY(16px);transition:none}
+.hero.before .under>*{pointer-events:none}
+.heroPaddle{--c:#a58bff;position:absolute;z-index:1;right:11vw;top:50%;height:88%;aspect-ratio:380/840;transform:translateY(-47%) rotate(17deg);filter:drop-shadow(0 0 34px #9468ffb3);transition:opacity .25s,filter .25s}
+.heroPaddle>div{height:100%;transform-origin:50% 92%}
+.heroPaddle .paddle{filter:none}
+.hero.before .heroPaddle{opacity:.2;filter:blur(5px)}
+.split{z-index:0;filter:none}
+.split>div{transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.s1{opacity:.3}.s2{opacity:.14}
+.s1>div{transform:translateX(-34%) rotate(-7deg)}
+.s2>div{transform:translateX(-70%) rotate(-14deg)}
+.hero.before .split{opacity:0;filter:none;transition:none}
+.hero.before .split>div{transform:none;transition:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+/* ---------- 球拍（程式繪製的示意圖） ---------- */
+.paddle{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 26px rgb(0 0 0/.5))}
+.paddle stop{transition:stop-color .35s}
+
+/* ---------- GHOST ---------- */
+.ghostWrap{background:radial-gradient(60% 50% at 100% 100%,#2b1f6b80,transparent),radial-gradient(50% 40% at 60% 0,#41207a80,transparent)}
+.ghost{--c:#d9a93a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,90px);padding:clamp(72px,12vh,140px) var(--pad);max-width:1440px;margin:auto}
+.stage{position:relative;height:min(78svh,720px);display:grid;grid-template-rows:100%;place-items:center;perspective:1100px;touch-action:pan-y}
+.stage::before{content:"";position:absolute;width:min(96%,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.42;transition:background .35s}
+.tilt{position:relative;height:100%;aspect-ratio:380/840;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-14deg)) rotate(-7deg);transition:transform .25s ease-out}
+.echo{position:absolute;inset:0;animation:echo 1s cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+@keyframes echo{from{opacity:.8}to{opacity:0;transform:translateX(-52%) rotate(-6deg) scale(1.05);filter:blur(6px)}}
+h2{font:900 clamp(5rem,13vw,12rem)/.8 var(--display);width:max-content;padding:.08em .08em .08em 0;transform:skewX(-10deg);transform-origin:0 100%}
+.ghost .lead{margin-top:20px;font-size:1.15rem;max-width:30em;text-wrap:pretty}
+fieldset{border:0;padding:0;margin-top:30px}
+legend{font-weight:700;padding:0;margin-bottom:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatches label{position:relative;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border:2px solid var(--line);font-weight:700;cursor:pointer}
+.swatches input{position:absolute;opacity:0}
+.swatches span{width:26px;height:26px;background:linear-gradient(135deg,#fff,var(--s) 38%,var(--s) 62%,#fff)}
+.swatches label:hover{border-color:#7565ad}
+.swatches label:has(:checked){border-color:var(--s)}
+.swatches label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+dl{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:2px solid var(--line)}
+dl div{padding:16px 12px 16px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);font-size:.92rem}
+dd{font:900 1.9rem/1.15 var(--display),var(--body)}
+dd small{font:700 1.02rem/1.4 var(--body)}
+
+/* ---------- 三個入口 ---------- */
+.doors{border-top:2px solid var(--line)}
+.doors button{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;align-items:center;gap:8px 32px;width:100%;padding:clamp(26px,5vh,48px) var(--pad);text-align:left;border-bottom:2px solid var(--line);isolation:isolate;overflow:hidden;transition:color .25s}
+.doors button::before{content:"";position:absolute;inset:0 -12%;background:var(--film);z-index:-1;transform:translateX(-112%) skewX(-10deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.doors button:hover,.doors button:focus-visible{color:#150d2b}
+.doors button:hover::before,.doors button:focus-visible::before{transform:skewX(-10deg)}
+.doors button:focus-visible{outline-offset:-6px}
+.doors strong{font-weight:900;font-size:clamp(2rem,5.2vw,4.4rem);line-height:1.15}
+.doors svg{width:clamp(30px,4vw,54px);transition:transform .3s}
+.doors button:hover svg{transform:translateX(8px)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:20;width:max-content;max-width:calc(100vw - 32px);padding:13px 22px;background:#1b1236;border:2px solid #cda6ff;font-weight:700;transform:translate(-50%,160%);visibility:hidden;transition:transform .3s,visibility .3s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+footer{padding:40px var(--pad) 56px;color:var(--soft);font-size:.92rem}
+footer p{max-width:46em}
+
+@media (max-width:760px){
+  .nav{padding-block:16px}.mark{font-size:1.45rem}.nav ul{font-size:.88rem}
+  h1{font-size:min(31vw,20svh)}
+  .heroPaddle{height:43%;right:20vw;top:9%;transform:rotate(17deg)}
+  .ghost{grid-template-columns:minmax(0,1fr);padding-top:56px}
+  .stage{height:62svh;min-height:420px}
+  .doors button{grid-template-columns:1fr auto}
+  .doors button>span{grid-column:1;grid-row:2}
+  .doors svg{grid-column:2;grid-row:1/3}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <svg class="court" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 430H1440V800H0z" fill="#100a20"/>
+    <g fill="none" stroke="#33285a" stroke-width="4">
+      <path d="M480 430 -160 800M960 430 1600 800M720 560V800M0 430H1440M255 560H1185"/>
+    </g>
+  </svg>
+  <div class="flood"></div>
+
+  <nav class="nav" aria-label="主選單">
+    <a class="mark" href="#hero">TRIPLE ACE</a>
+    <ul>
+      <li><a href="#ghost">球拍</a></li>
+      <li><a href="#course">課程</a></li>
+      <li><a href="#partner">合作洽詢</a></li>
+    </ul>
+  </nav>
+
+  <div class="heroPaddle" aria-hidden="true"><div class="kick" data-paddle></div></div>
+  <div class="heroPaddle split s1" aria-hidden="true"><div data-paddle></div></div>
+  <div class="heroPaddle split s2" aria-hidden="true"><div data-paddle></div></div>
+
+  <div class="copy">
+    <h1 aria-label="Triple Ace"><span class="line" aria-hidden="true">TRIPLE</span><span class="line" aria-hidden="true">ACE</span></h1>
+    <div class="under">
+      <p class="slogan">Enjoy N Play</p>
+      <a class="btn" href="#ghost">看 GHOST 球拍</a>
+      <button class="again" id="again" type="button">再打一球</button>
+    </div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <div class="ghostWrap"><section class="ghost" id="ghost" aria-labelledby="gh">
+    <div class="stage" id="stage">
+      <div class="tilt" id="tilt" role="img" aria-label="GHOST 球拍示意圖"><div style="height:100%" data-paddle id="ghostPaddle"></div></div>
+    </div>
+    <div>
+      <h2 id="gh">GHOST</h2>
+      <p class="lead">幽靈系列。重扣夠力，截擊夠穩，加長握柄讓雙手反拍也握得住。</p>
+      <fieldset>
+        <legend>選一個顏色</legend>
+        <div class="swatches">
+          <label style="--s:#d9a93a"><input type="radio" name="color" value="#d9a93a" checked><span></span>契金</label>
+          <label style="--s:#8a5cf0"><input type="radio" name="color" value="#8a5cf0"><span></span>宸紫</label>
+          <label style="--s:#d3d7dd"><input type="radio" name="color" value="#d3d7dd"><span></span>耀銀</label>
+        </div>
+      </fieldset>
+      <dl>
+        <div><dt>拍厚</dt><dd>16 mm</dd></div>
+        <div><dt>重量</dt><dd>225 g ± 5 g</dd></div>
+        <div><dt>握柄長度</dt><dd>15 cm</dd></div>
+        <div><dt>內芯</dt><dd>EPP</dd></div>
+        <div><dt>四角配重</dt><dd>各 2 g</dd></div>
+        <div><dt>認證</dt><dd><small>USA Pickleball</small></dd></div>
+      </dl>
+    </div>
+  </section></div>
+
+  <section class="doors" aria-label="網站入口">
+    <button type="button"><strong>球拍與裝備</strong><span>從第一支入門拍到比賽用拍，依程度挑選。</span><svg viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M0 20H48M30 3 48 20 30 37"/></svg></button>
+    <button type="button" id="course"><strong>課程與教練</strong><span>找課程上課，或了解教練培訓。</span><svg viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M0 20H48M30 3 48 20 30 37"/></svg></button>
+    <button type="button" id="partner"><strong>合作洽詢</strong><span>經銷、學校與團體採購，都從這裡聯絡。</span><svg viewBox="0 0 54 40" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M0 20H48M30 3 48 20 30 37"/></svg></button>
+  </section>
+</main>
+
+<footer><p>這是提案用的首頁樣品，不是正式官網。球拍為程式繪製的示意圖，不代表實際外觀；GHOST 規格取自 PChome 商品頁，上線前需由品牌確認。</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- 畫球拍 ---- */
+const FACE='M92 12H288Q368 12 368 94V380C368 452 302 478 262 520 240 543 232 558 230 590H150C148 558 140 543 118 520 78 478 12 452 12 380V94Q12 12 92 12Z';
+document.querySelectorAll('[data-paddle]').forEach((el,k)=>{
+  let wrap='';for(let y=590;y<815;y+=24)wrap+=`<path d="M153 ${y+14}L227 ${y}" stroke="#000" stroke-opacity=".5" stroke-width="3"/>`;
+  el.innerHTML=`<svg class="paddle" viewBox="0 0 380 840">
+  <defs>
+    <pattern id="w${k}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H5V5H0zM5 5H10V10H5z" fill="#fff" opacity=".045"/></pattern>
+    <linearGradient id="l${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/><stop offset=".43" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="h${k}"><stop offset="0" stop-color="#0b0b0c"/><stop offset=".4" stop-color="#3a3b40"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <linearGradient id="m${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".2" style="stop-color:var(--c)"/><stop offset=".4" style="stop-color:color-mix(in srgb,var(--c),#fff 65%)"/><stop offset=".52" style="stop-color:color-mix(in srgb,var(--c),#120a26 35%)"/><stop offset=".6" stop-color="#fff"/><stop offset=".72" stop-color="#a5e4fb"/><stop offset=".86" style="stop-color:var(--c)"/><stop offset="1" stop-color="#ffc9e2"/></linearGradient>
+    <clipPath id="c${k}"><path d="${FACE}" transform="translate(13.3 11) scale(.93)"/></clipPath>
+  </defs>
+  <rect x="153" y="560" width="74" height="262" rx="9" fill="url(#h${k})"/>${wrap}
+  <rect fill="url(#m${k})" x="149" y="584" width="82" height="12" rx="3"/>
+  <rect x="147" y="812" width="86" height="20" rx="7" fill="#17181b"/>
+  <path class="edge" fill="url(#m${k})" d="${FACE}"/>
+  <g clip-path="url(#c${k})">
+    <path d="M0 0H380V600H0z" fill="#140e26"/><path d="M0 0H380V600H0z" fill="url(#w${k})"/>
+    <path fill="url(#m${k})" d="M-10 420 190 62 262 190 214 190 190 148 40 420z"/>
+    <path fill="url(#m${k})" d="M236 236 390 510H334L210 284z" opacity=".5"/>
+    <path style="stroke:var(--c)" d="M60 452H320" stroke-width="3" opacity=".7"/>
+    <text x="190" y="440" text-anchor="middle" fill="#fff" style="font:900 92px var(--display)" transform="skewX(-10) translate(76 0)">GHOST</text>
+    <path d="M0 0H380V600H0z" fill="url(#l${k})"/>
+  </g>
+  <circle class="sweet" cx="190" cy="235" r="2" fill="none"/></svg>`;
+});
+
+/* ---- 標題拆字 ---- */
+let n=0;document.querySelectorAll('h1 .line').forEach(l=>l.innerHTML=[...l.textContent].map(c=>`<i style="--n:${n++}">${c}</i>`).join(''));
+
+/* ---- 開場：球飛入、擊中、霧氣與波紋盪開 ---- */
+const hero=$('#hero'),flood=$('.flood'),kick=$('.kick'),cv=$('#fx'),g=cv.getContext('2d');
+const holes=[...Array(40)].map((_,i)=>{const y=1-(i+.5)/20,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});
+function ball(x,y,R,a,alpha=1){
+  g.save();g.globalAlpha=alpha;g.translate(x,y);
+  const s=g.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);
+  [[0,'#fff'],[.28,'#dfe4ff'],[.5,'#8f7fe0'],[.66,'#f3eaff'],[.82,'#a5e4fb'],[1,'#5a45b0']].forEach(c=>s.addColorStop(...c));
+  g.fillStyle=s;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.fillStyle='#221547';
+  const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(a*.6),sb=Math.sin(a*.6);
+  for(const[hx,hy,hz]of holes){
+    const x1=hx*ca+hz*sa,z1=hz*ca-hx*sa,y2=hy*cb-z1*sb,z2=hy*sb+z1*cb;
+    if(z2<.08)continue;
+    g.save();g.translate(x1*R,y2*R);g.rotate(Math.atan2(y2,x1));
+    g.beginPath();g.ellipse(0,0,R*.105*z2,R*.105,0,0,7);g.fill();g.restore();
+  }
+  g.restore();
+}
+const IN=.85,OUT=.75,END=2.3;let run=0,guard;
+function finish(){
+  run++;clearTimeout(guard);hero.classList.remove('before');flood.style.setProperty('--r','4000px');flood.style.removeProperty('--ix');flood.style.removeProperty('--iy');
+  kick.style.transform='';hero.style.transform='';g.clearRect(0,0,cv.width,cv.height);
+}
+function play(){
+  if(still)return finish();
+  finish();const id=run,W=hero.clientWidth,H=hero.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  const b=hero.getBoundingClientRect(),s=$('.heroPaddle .sweet').getBoundingClientRect();
+  const X=s.left+s.width/2-b.left,Y=s.top+s.height/2-b.top,R=$('.heroPaddle').offsetWidth*.195,far=Math.hypot(W,H)*1.7;
+  flood.style.setProperty('--ix',X+'px');flood.style.setProperty('--iy',Y+'px');flood.style.setProperty('--r','0px');
+  hero.classList.add('before');guard=setTimeout(()=>id===run&&finish(),5000);
+  const inPos=p=>{const q=1-p;return[q*q*-60+2*q*p*W*.32+p*p*X,q*q*H*.92+2*q*p*H*-.12+p*p*Y,R*(.3+.7*p)]};
+  let t0;
+  requestAnimationFrame(function f(now){
+    if(id!==run)return;t0??=now;const t=(now-t0)/1000,u=t-IN;g.clearRect(0,0,W,H);
+    if(u<0){
+      const p=Math.pow(t/IN,1.25);
+      for(let i=9;i>0;i--){const q=p-i*.016;if(q>0){const[x,y,r]=inPos(q);g.globalAlpha=.16*(1-i/10);g.fillStyle='#b79bff';g.beginPath();g.arc(x,y,r*(1-i*.05),0,7);g.fill()}}
+      g.globalAlpha=1;const[x,y,r]=inPos(p);ball(x,y,r,t*13);
+    }else{
+      hero.classList.remove('before');
+      flood.style.setProperty('--r',far*(1-Math.pow(1-Math.min(u/.6,1),3))+'px');
+      const e=Math.exp(-5.5*u);
+      kick.style.transform=`rotate(${13*e*Math.sin(u*17+.5)}deg) scale(${1-.07*e*Math.cos(u*15)})`;
+      hero.style.transform=u<.3?`translate(${Math.sin(u*95)*9*(1-u/.3)}px,${Math.cos(u*80)*6*(1-u/.3)}px)`:'';
+      if(u<1.2){ /* 液態金屬波紋 */
+        g.globalCompositeOperation='lighter';
+        ['#ffffff','#a5e4fb','#cda6ff','#ffc9e2','#8f7fff'].forEach((c,i)=>{
+          const q=(u-i*.07)/.95;if(q<=0||q>=1)return;
+          const rr=R+(1-Math.pow(1-q,2.4))*Math.max(W,H)*.75,w=R*.2*(1-q);
+          g.globalAlpha=(1-q)*.85;g.strokeStyle=c;g.lineWidth=1+(1-q)*(i?9:16);g.beginPath();
+          for(let k=0;k<=120;k++){const a=k/120*Math.PI*2,r=rr+Math.sin(a*6+u*9+i)*w+Math.sin(a*11-u*7)*w*.45;g.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r)}
+          g.stroke()});
+        g.globalAlpha=1;g.globalCompositeOperation='source-over';
+      }
+      if(u<OUT){const q=u/OUT;ball(X-(X+R*7)*q*.95,Y-H*.5*Math.sin(q*1.7)+H*.35*q*q,R*(1+q*q*4.5),IN*13-u*9)}
+      if(t>END)return finish();
+    }
+    requestAnimationFrame(f);
+  });
+}
+$('#again').onclick=play;
+addEventListener('resize',()=>{if(hero.classList.contains('before'))finish()});
+if(!still){hero.classList.add('before');flood.style.setProperty('--r','0px')}
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(play,250));
+
+/* ---- 金屬字反光跟著滑鼠 ---- */
+if(!still)addEventListener('pointermove',e=>document.body.style.setProperty('--sh',20+e.clientY/innerHeight*35+e.clientX/innerWidth*25+'%'));
+
+/* ---- GHOST：傾斜與換色殘影 ---- */
+const stage=$('#stage'),tilt=$('#tilt'),sec=$('#ghost');let cur='#d9a93a';
+if(!still){
+  stage.onpointermove=e=>{const b=stage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+    tilt.style.setProperty('--ry',x*52+'deg');tilt.style.setProperty('--rx',-y*30+'deg')};
+  stage.onpointerleave=()=>{tilt.style.removeProperty('--ry');tilt.style.removeProperty('--rx')};
+}
+document.querySelectorAll('[name=color]').forEach(r=>r.onchange=()=>{
+  if(!still){const e=document.createElement('div');e.className='echo';e.style.setProperty('--c',cur);e.innerHTML=$('#ghostPaddle').innerHTML.replace(/(id="|url\(#)/g,'$1e');tilt.prepend(e);setTimeout(()=>e.remove(),900)}
+  cur=r.value;sec.style.setProperty('--c',cur);
+});
+
+/* ---- 入口尚未製作的提示 ---- */
+let tt;document.querySelectorAll('.doors button').forEach(b=>b.onclick=()=>{
+  const t=$('#toast');t.textContent=`「${b.querySelector('strong').textContent}」頁面還沒製作，確認方向後再做。`;
+  t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)});
+</script>
+</body>
+</html>
